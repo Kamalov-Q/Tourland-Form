@@ -1,49 +1,118 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* Tourland Brand Palette – Teal / Indigo */
+  --primary: #0ea5e9;      /* sky-500 */
+  --accent:  #6366f1;      /* indigo-500 */
+  --primary-light: #38bdf8;
+
+  /* Backgrounds */
+  --bg:         #0c0e16;
+  --card:       #13161f;
+  --card-hover: #181c27;
+  --border:     rgba(255, 255, 255, 0.07);
+  --input-bg:   rgba(255, 255, 255, 0.04);
+
+  /* Text */
+  --foreground: #e8eaf0;
+  --muted:      #6b7280;
+
+  /* Focus ring colour */
+  --ring: rgba(14, 165, 233, 0.35);
 }
 
 html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
   color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+/* ── Input / Select / Textarea ───────────────────────────────────────── */
+
+input,
+select,
+textarea {
+  color: var(--foreground);
+  background-color: var(--input-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 1rem;
+  font-family: inherit;
+  font-size: 0.9rem;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--ring);
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+select option {
+  background: #1e2130;
+  color: var(--foreground);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.4);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.7);
+}
+
+/* ── Utility: animate-in ─────────────────────────────────────────────── */
+
+.animate-in {
+  animation: fadeZoomIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fadeZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
   }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Shimmer gradient animation for progress bar ─────────────────────── */
+
+@keyframes shimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-shimmer {
+  animation: shimmer 3s linear infinite;
 }
